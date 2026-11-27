@@ -478,7 +478,7 @@ export default function App() {
         </section>
 
         {/* Footer */}
-        <footer className="overflow-hidden bg-[#2B1608] pb-28 pt-14 text-[#FFE9CF] md:pb-6">
+        <footer className="overflow-hidden bg-[#2B1608] pb-28 pt-14 text-[#FFE9CF] md:pb-12">
           <div className="mx-auto max-w-[1200px] px-5">
             <div className="flex flex-wrap gap-8 pb-10 text-[18px] font-extrabold">
               <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="underline">
@@ -495,7 +495,7 @@ export default function App() {
               </a>
             </div>
           </div>
-          <div className="font-display select-none whitespace-nowrap text-center text-[clamp(56px,12vw,160px)] leading-none text-[#F47A20]" aria-hidden="true">
+          <div className="font-display select-none whitespace-nowrap pb-[0.15em] text-center text-[clamp(56px,12vw,160px)] leading-[1.1] text-[#F47A20]" aria-hidden="true">
             Viela Burger
           </div>
         </footer>
