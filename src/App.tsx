@@ -70,8 +70,13 @@ export default function App() {
         {/* Navbar */}
         <header className="sticky top-0 z-40 bg-[#F47A20]">
           <div className="mx-auto flex h-20 max-w-[1200px] items-center justify-between px-5">
-            <a href="#topo" className="font-display text-[30px] leading-none text-[#2B1608]">
-              Viela Burger
+            <a href="#topo" className="flex items-center gap-3">
+              <img
+                src="/logo-icon.jpg"
+                alt="Logo Viela Burger, hambúrguer em chamas"
+                className="h-11 w-11 rounded-xl border-[3px] border-[#2B1608] object-cover shadow-[3px_3px_0_#2B1608]"
+              />
+              <span className="font-display text-[30px] leading-none text-[#2B1608]">Viela Burger</span>
             </a>
             <nav className="hidden items-center gap-8 md:flex" aria-label="Navegação principal">
               {NAV_LINKS.map((l) => (
@@ -98,7 +103,14 @@ export default function App() {
         {menuOpen && (
           <div className="fixed inset-0 z-50 flex flex-col bg-[#F47A20] px-6 py-6">
             <div className="flex items-center justify-between">
-              <span className="font-display text-[30px]">Viela Burger</span>
+              <span className="flex items-center gap-3">
+                <img
+                  src="/logo-icon.jpg"
+                  alt="Logo Viela Burger, hambúrguer em chamas"
+                  className="h-11 w-11 rounded-xl border-[3px] border-[#2B1608] object-cover shadow-[3px_3px_0_#2B1608]"
+                />
+                <span className="font-display text-[30px]">Viela Burger</span>
+              </span>
               <button type="button" onClick={() => setMenuOpen(false)} className="btn-sticker !px-4 !py-2" aria-label="Fechar menu">
                 <X size={22} strokeWidth={2.5} />
               </button>
@@ -130,7 +142,7 @@ export default function App() {
             transition={{ duration: 0.5, ease: 'easeOut' }}
           >
             <span className="sticker-label -rotate-4">Burgers assados na brasa</span>
-            <h1 className="font-display mt-8 text-[clamp(52px,15vw,84px)] leading-[0.92] md:text-[clamp(60px,10vw,168px)]">
+            <h1 className="font-display mt-6 text-[clamp(52px,15vw,84px)] leading-[0.92] md:text-[clamp(60px,8.5vw,118px)]">
               Assado na brasa, suculento até o fim.
             </h1>
             <p className="mx-auto mt-8 max-w-[56ch] text-[18px] leading-relaxed text-[#3A1E0B]">
@@ -148,15 +160,15 @@ export default function App() {
             </div>
           </motion.div>
 
-          <div className="relative mx-auto mt-14 flex max-w-[760px] items-center justify-center">
+          <div className="relative mx-auto mt-10 flex max-w-[760px] items-center justify-center">
             {[
-              { src: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=900&auto=format&fit=crop', alt: 'Burger com queijo derretido e bacon', rot: '-6deg', big: false },
-              { src: 'https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1000&auto=format&fit=crop', alt: 'Burger servido com batata frita', rot: '3deg', big: true },
-              { src: 'https://images.unsplash.com/photo-1571091718767-18b5b1457add?q=80&w=900&auto=format&fit=crop', alt: 'Burger com batata frita e refrigerante', rot: '-2deg', big: false },
+              { src: '/hero-burger.jpg', alt: 'Burger com queijo derretido e bacon', rot: '-6deg', big: false },
+              { src: '/hero-burger-fries.jpg', alt: 'Burger duplo com batata frita', rot: '3deg', big: true },
+              { src: '/hero-chicken-burger.jpg', alt: 'Burger de frango empanado crocante', rot: '-2deg', big: false },
             ].map((p, i) => (
               <motion.div
                 key={p.src}
-                className="sticker-photo-wrap relative w-[70%] shrink-0 md:w-[38%]"
+                className="sticker-photo-wrap relative w-[70%] shrink-0 md:w-[34%]"
                 style={{ transform: `rotate(${p.rot})`, zIndex: p.big ? 2 : 1, marginLeft: i === 0 ? 0 : '-8%', marginTop: p.big ? -12 : 8 }}
                 initial={{ opacity: 0, scale: 1.2 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -218,8 +230,8 @@ export default function App() {
                 <div className="sticker-photo-wrap relative z-10 w-[78%] -rotate-3">
                   <div className="aspect-square overflow-hidden rounded-[20px]">
                     <img
-                      src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?q=80&w=900&auto=format&fit=crop"
-                      alt="Dois burgers artesanais"
+                      src="/hero-burger-fries.jpg"
+                      alt="Burger duplo com batata frita"
                       loading="lazy"
                       className="sticker-photo"
                     />
@@ -228,8 +240,8 @@ export default function App() {
                 <div className="sticker-photo-wrap relative z-20 -mt-[18%] ml-[28%] w-[72%] rotate-2">
                   <div className="aspect-square overflow-hidden rounded-[20px]">
                     <img
-                      src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?q=80&w=900&auto=format&fit=crop"
-                      alt="Burger com batata frita"
+                      src="/aneis.jpg"
+                      alt="Anéis de cebola empanada da Viela Burger"
                       loading="lazy"
                       className="sticker-photo"
                     />
@@ -273,7 +285,7 @@ export default function App() {
             </FadeUp>
             <p className="mt-12 text-[26px] font-extrabold leading-[1.7] md:text-[32px]">
               {ADICIONAIS.map((a, i) => (
-                <span key={a.name}>
+                <span key={a.name} className="whitespace-nowrap">
                   {i > 0 && <span className="mx-3 text-[#F47A20]" aria-hidden="true">•</span>}
                   {a.name} <span className="text-[16px] font-semibold text-[#FFE9CF]">{a.price}</span>
                 </span>
@@ -445,7 +457,7 @@ export default function App() {
         </section>
 
         {/* Footer */}
-        <footer className="overflow-hidden bg-[#2B1608] pt-14 text-[#FFE9CF]">
+        <footer className="overflow-hidden bg-[#2B1608] pb-24 pt-14 text-[#FFE9CF] md:pb-0">
           <div className="mx-auto max-w-[1200px] px-5">
             <div className="flex flex-wrap gap-8 pb-10 text-[18px] font-extrabold">
               <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="underline">
