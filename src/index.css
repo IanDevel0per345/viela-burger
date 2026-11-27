@@ -13,6 +13,11 @@ html {
   scroll-behavior: smooth;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   background: var(--paper);
   color: var(--ink);
@@ -27,66 +32,94 @@ body {
   font-weight: 400;
 }
 
-.btn-sticker {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: var(--cream);
-  color: var(--ink);
-  border: 3px solid var(--ink);
-  border-radius: 14px;
-  font-family: "DM Sans", system-ui, sans-serif;
-  font-weight: 800;
-  font-size: 18px;
-  padding: 16px 28px;
-  box-shadow: 4px 4px 0 var(--ink);
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+@layer components {
+  .btn-sticker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--cream);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    font-family: "DM Sans", system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    padding: 16px 28px;
+    box-shadow: 4px 4px 0 var(--ink);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn-sticker:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .btn-sticker:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--ink);
+  }
+
+  .btn-dark {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .sticker-label {
+    display: inline-block;
+    background: var(--sesame);
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 8px 14px;
+    border: 3px solid var(--ink);
+    border-radius: 12px;
+  }
+
+  .sticker-photo {
+    border: 6px solid var(--cream);
+    outline: 3px solid var(--ink);
+    border-radius: 20px;
+    box-shadow: 4px 4px 0 var(--ink);
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.25s ease;
+  }
+
+  .sticker-photo-wrap:hover .sticker-photo {
+    transform: rotate(0deg) translateY(-4px);
+  }
 }
 
-.btn-sticker:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--ink);
+@keyframes viela-float {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -10px;
+  }
 }
 
-.btn-sticker:active {
-  transform: translate(4px, 4px);
-  box-shadow: 0 0 0 var(--ink);
+.hero-float {
+  animation: viela-float 4.5s ease-in-out infinite alternate;
 }
 
-.btn-dark {
-  background: var(--ink);
-  color: var(--cream);
+@keyframes viela-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
-.sticker-label {
-  display: inline-block;
-  background: var(--sesame);
-  color: var(--ink);
-  font-weight: 800;
-  font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 8px 14px;
-  border: 3px solid var(--ink);
-  border-radius: 12px;
-}
-
-.sticker-photo {
-  border: 6px solid var(--cream);
-  outline: 3px solid var(--ink);
-  border-radius: 20px;
-  box-shadow: 4px 4px 0 var(--ink);
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
-  transition: transform 0.25s ease;
-}
-
-.sticker-photo-wrap:hover .sticker-photo {
-  transform: rotate(0deg) translateY(-4px);
+.marquee-track {
+  animation: viela-marquee 22s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -95,5 +128,9 @@ body {
   }
   .sticker-photo {
     transition: none;
+  }
+  .hero-float,
+  .marquee-track {
+    animation: none;
   }
 }
