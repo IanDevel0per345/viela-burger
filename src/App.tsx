@@ -305,10 +305,12 @@ export default function App() {
                 Monte do seu jeito. Alface, tomate e cebola roxa são gratuitos.
               </p>
             </FadeUp>
-            <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-4 text-[26px] font-extrabold leading-snug md:text-[32px]">
+            <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-4 text-[22px] font-extrabold leading-snug md:text-[32px]">
               {ADICIONAIS.map((a) => (
-                <span key={a.name} className="whitespace-nowrap">
-                  {a.name} <span className="text-[16px] font-semibold text-[#FFE9CF]">{a.price}</span>
+                <span key={a.name}>
+                  {a.name}
+                  {'\u00A0'}
+                  <span className="text-[16px] font-semibold text-[#FFE9CF]">{a.price}</span>
                 </span>
               ))}
             </div>
