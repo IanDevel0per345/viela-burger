@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion, MotionConfig } from 'motion/react'
-import { Clock, Flame, Instagram, MapPin, MessageCircle, X } from 'lucide-react'
+import { Clock, Flame, Instagram, MapPin, Menu, MessageCircle, X } from 'lucide-react'
 import {
   ADICIONAIS,
   BATATAS,
@@ -37,15 +37,21 @@ function FadeUp({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
   )
 }
 
-function MenuRow({ item }: { item: MenuItem }) {
+function MenuRow({ item, index = 0 }: { item: MenuItem; index?: number }) {
   return (
-    <li className="border-b-[3px] border-[#2B1608] py-5">
+    <motion.li
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-20px' }}
+      transition={{ duration: 0.4, delay: (index % 2) * 0.06, ease: 'easeOut' }}
+      className="border-b-[3px] border-[#2B1608] py-5 transition-colors hover:bg-[#FFE9CF]/40"
+    >
       <div className="flex items-baseline justify-between gap-4">
         <h3 className="text-[21px] font-extrabold leading-tight">{item.name}</h3>
         <span className="shrink-0 text-[21px] font-extrabold tabular-nums">{item.price}</span>
       </div>
       <p className="mt-1 max-w-[52ch] text-[18px] leading-relaxed text-[#3A1E0B]">{item.desc}</p>
-    </li>
+    </motion.li>
   )
 }
 
@@ -85,16 +91,17 @@ export default function App() {
                 </a>
               ))}
             </nav>
-            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="btn-sticker hidden !px-5 !py-3 !text-[16px] md:inline-flex">
+            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="btn-sticker hidden px-5 py-3 text-[16px] md:inline-flex">
               <MessageCircle size={20} strokeWidth={2.5} />
               Pedir no WhatsApp
             </a>
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className="btn-sticker !px-5 !py-3 !text-[16px] md:hidden"
+              className="btn-sticker px-5 py-3 text-[16px] md:hidden"
               aria-label="Abrir menu"
             >
+              <Menu size={22} strokeWidth={3} />
               Menu
             </button>
           </div>
@@ -111,7 +118,7 @@ export default function App() {
                 />
                 <span className="font-display text-[30px]">Viela Burger</span>
               </span>
-              <button type="button" onClick={() => setMenuOpen(false)} className="btn-sticker !px-4 !py-2" aria-label="Fechar menu">
+              <button type="button" onClick={() => setMenuOpen(false)} className="btn-sticker px-4 py-2" aria-label="Fechar menu">
                 <X size={22} strokeWidth={2.5} />
               </button>
             </div>
@@ -168,8 +175,8 @@ export default function App() {
             ].map((p, i) => (
               <motion.div
                 key={p.src}
-                className="sticker-photo-wrap relative w-[70%] shrink-0 md:w-[34%]"
-                style={{ transform: `rotate(${p.rot})`, zIndex: p.big ? 2 : 1, marginLeft: i === 0 ? 0 : '-8%', marginTop: p.big ? -12 : 8 }}
+                className={`sticker-photo-wrap hero-float relative w-[46%] shrink-0 md:w-[34%] ${i === 0 ? '' : 'max-md:-ml-[18%] md:-ml-[8%]'}`}
+                style={{ transform: `rotate(${p.rot})`, zIndex: p.big ? 2 : 1, marginTop: p.big ? -12 : 8, animationDelay: `${i * 0.7}s` }}
                 initial={{ opacity: 0, scale: 1.2 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.35 + i * 0.08, type: 'spring', stiffness: 260, damping: 18 }}
@@ -181,6 +188,21 @@ export default function App() {
             ))}
           </div>
         </section>
+
+        {/* Faixa animada */}
+        <div className="overflow-hidden border-y-[3px] border-[#2B1608] bg-[#2B1608] py-3" aria-hidden="true">
+          <div className="marquee-track flex w-max items-center gap-8 whitespace-nowrap">
+            {[0, 1].map((copy) => (
+              <span key={copy} className="flex items-center gap-8 text-[18px] font-extrabold uppercase tracking-wide text-[#FFE9CF]">
+                {['Burgers na brasa', 'Burger 160g', 'Maionese verde da casa', 'Batata especial', 'Combão R$ 32,90', 'Aberto à noite', 'Ponto do jeito que você pedir'].map((t) => (
+                  <span key={`${copy}-${t}`} className="flex items-center gap-8">
+                    {t} <span className="text-[#F47A20]">•</span>
+                  </span>
+                ))}
+              </span>
+            ))}
+          </div>
+        </div>
 
         {/* Como um burger nasce */}
         <section className="bg-[#FFE9CF] py-[104px]">
@@ -215,8 +237,8 @@ export default function App() {
               </p>
             </FadeUp>
             <ul className="mt-10 grid gap-x-14 md:grid-cols-2">
-              {BURGERS.map((b) => (
-                <MenuRow key={b.name} item={b} />
+              {BURGERS.map((b, i) => (
+                <MenuRow key={b.name} item={b} index={i} />
               ))}
             </ul>
           </div>
@@ -258,16 +280,16 @@ export default function App() {
                 <h2 className="font-display text-[clamp(40px,5.4vw,84px)] leading-none">Duplos</h2>
               </FadeUp>
               <ul className="mt-8">
-                {DUPLOS.map((d) => (
-                  <MenuRow key={d.name} item={d} />
+                {DUPLOS.map((d, i) => (
+                  <MenuRow key={d.name} item={d} index={i} />
                 ))}
               </ul>
               <FadeUp>
                 <h3 className="font-display mt-12 text-[36px] leading-none">Frango empanado</h3>
               </FadeUp>
               <ul className="mt-6">
-                {CHICKEN.map((c) => (
-                  <MenuRow key={c.name} item={c} />
+                {CHICKEN.map((c, i) => (
+                  <MenuRow key={c.name} item={c} index={i} />
                 ))}
               </ul>
             </div>
@@ -283,14 +305,13 @@ export default function App() {
                 Monte do seu jeito. Alface, tomate e cebola roxa são gratuitos.
               </p>
             </FadeUp>
-            <p className="mt-12 text-[26px] font-extrabold leading-[1.7] md:text-[32px]">
-              {ADICIONAIS.map((a, i) => (
+            <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-4 text-[26px] font-extrabold leading-snug md:text-[32px]">
+              {ADICIONAIS.map((a) => (
                 <span key={a.name} className="whitespace-nowrap">
-                  {i > 0 && <span className="mx-3 text-[#F47A20]" aria-hidden="true">•</span>}
                   {a.name} <span className="text-[16px] font-semibold text-[#FFE9CF]">{a.price}</span>
                 </span>
               ))}
-            </p>
+            </div>
           </div>
         </section>
 
@@ -457,7 +478,7 @@ export default function App() {
         </section>
 
         {/* Footer */}
-        <footer className="overflow-hidden bg-[#2B1608] pb-24 pt-14 text-[#FFE9CF] md:pb-0">
+        <footer className="overflow-hidden bg-[#2B1608] pb-28 pt-14 text-[#FFE9CF] md:pb-6">
           <div className="mx-auto max-w-[1200px] px-5">
             <div className="flex flex-wrap gap-8 pb-10 text-[18px] font-extrabold">
               <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="underline">
@@ -474,7 +495,7 @@ export default function App() {
               </a>
             </div>
           </div>
-          <div className="font-display select-none whitespace-nowrap text-center text-[clamp(60px,14vw,200px)] leading-[0.85] text-[#F47A20]" aria-hidden="true">
+          <div className="font-display select-none whitespace-nowrap text-center text-[clamp(56px,12vw,160px)] leading-none text-[#F47A20]" aria-hidden="true">
             Viela Burger
           </div>
         </footer>
