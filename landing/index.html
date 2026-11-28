@@ -18,7 +18,7 @@
   --serif:"Cormorant Garamond",Georgia,serif;--label:"Krona One",Arial,sans-serif;--wide:"Syncopate",Arial,sans-serif;
   --body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --dark:#120c07;--stage:#edd9cf;--cream:#f0e2d4;--ember:#ff6a13;--clay:#6d4638;--ink:#1c120a;--brown:#3a2618;
-  --pad:clamp(18px,4vw,56px);--nav:72px;
+  --pad:clamp(18px,4vw,56px);--nav:88px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--dark)}
@@ -37,12 +37,13 @@ canvas{display:block}
 .btn.d{background:var(--dark);color:var(--cream)}
 
 /* NAV */
-.nav{position:fixed;z-index:60;top:0;left:0;right:0;height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--pad);transition:background .4s}
+.nav{position:fixed;z-index:60;top:0;left:0;right:0;height:var(--nav);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:0 var(--pad);transition:background .4s}
 .nav.solid{background:rgba(18,12,7,.92)}
-.logo{display:flex;align-items:center}
-.logo img{height:clamp(46px,5vw,60px);width:auto;display:block;margin:-4px 0}
-.nav-r{display:flex;align-items:center;gap:clamp(14px,2vw,28px)}
-.nav-r a.lk{font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.logo{display:flex;align-items:center;justify-content:center}
+.logo img{height:calc(var(--nav) - 14px);width:auto;display:block}
+.nav-l{display:flex;align-items:center;gap:clamp(14px,2vw,28px)}
+.nav-r{display:flex;align-items:center;justify-content:flex-end;gap:clamp(14px,2vw,28px)}
+.nav .lk{font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .nav .btn{min-height:40px;padding:0 20px}
 .burger{display:flex;align-items:center;gap:12px;min-height:44px;min-width:44px;justify-content:flex-end;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .burger i{display:block;width:30px;height:13px;border-top:2px solid var(--cream);border-bottom:2px solid var(--cream)}
@@ -65,8 +66,7 @@ canvas{display:block}
 /* HERO */
 .hero-area{position:relative;height:250vh;background:#b8470d}
 .hero{position:sticky;top:0;height:100vh;height:100svh;background:var(--dark);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;will-change:transform}
-.hero-logo{position:absolute;z-index:1;right:clamp(24px,9vw,160px);top:calc(var(--nav) + 12px);height:min(64vh,600px);width:auto}
-.hero-h1{font-family:var(--serif);font-weight:600;text-transform:uppercase;font-size:clamp(48px,8vw,128px);line-height:.84;letter-spacing:-.012em;max-width:6.4em}
+.hero-h1{font-family:var(--serif);font-weight:600;text-transform:uppercase;font-size:clamp(48px,9.5vw,150px);line-height:.84;letter-spacing:-.012em;max-width:8em}
 .hero-h1 .w{display:inline-block}
 .hero-art{position:absolute;inset:0;width:100%;height:100%}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(18,12,7,.85) 0%,rgba(18,12,7,.45) 35%,transparent 60%);pointer-events:none;z-index:1}
@@ -143,8 +143,8 @@ canvas{display:block}
 
 /* MOBILE */
 @media (max-width:991.98px){
-  :root{--nav:64px}
-  .nav-r a.lk{display:none}
+  :root{--nav:72px}
+  .nav .lk{display:none}
   .burger span{display:none}
   .nav .btn{min-height:38px;padding:0 16px;font-size:11px}
   .hero-row{grid-template-columns:1fr}
@@ -155,7 +155,6 @@ canvas{display:block}
   .cards{grid-template-columns:1fr;gap:18px}
   .card{aspect-ratio:3/2}
   .c2{width:78%;margin-left:auto}
-  .hero-logo{right:0;left:0;margin:0 auto;height:min(36svh,320px)}
   .hero-h1{font-size:clamp(44px,13vw,80px)}
   .pro-grid{grid-template-columns:1fr;height:auto}
   .pro-photo{aspect-ratio:3/2}
@@ -170,17 +169,14 @@ canvas{display:block}
 <body id="top">
 
 <header class="nav" id="nav">
-  <a class="logo" href="#top" aria-label="Viela Burger — início"><img src="assets/img/logo-script.png" alt="Viela Burger" width="167" height="112"></a>
-  <div class="nav-r">
-    <a class="lk" href="#cardapio">Cardápio</a>
-    <a class="btn mag" data-wa href="#contato">Peça agora</a>
-    <button class="burger mag" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span>MENU</span><i></i></button>
-  </div>
+  <div class="nav-l"><a class="lk" href="#cardapio">Cardápio</a><a class="btn mag nav-cta" data-wa href="#contato">Peça agora</a></div>
+  <a class="logo" href="#top" aria-label="Viela Burger — início"><img src="assets/img/logo-stack.png" alt="Viela Burger" width="534" height="780"></a>
+  <div class="nav-r"><button class="burger mag" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span>MENU</span><i></i></button></div>
 </header>
 
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
   <div class="menu-top">
-    <span class="logo"><img src="assets/img/logo-script.png" alt="Viela Burger" width="167" height="112"></span>
+    <span class="logo"><img src="assets/img/logo-stack.png" alt="Viela Burger" width="534" height="780"></span>
     <button class="menu-close" id="menuClose" aria-label="Fechar menu"><span>FECHAR</span><i></i></button>
   </div>
   <ul>
@@ -201,7 +197,6 @@ canvas{display:block}
 <div class="hero-area" id="heroArea">
 <section class="hero" id="hero">
   <canvas class="hero-art" id="heroArt" aria-hidden="true"></canvas>
-  <img class="hero-logo" src="assets/img/logo-stack.png" alt="Viela Burger" width="534" height="780">
   <div class="hero-content" id="heroContent">
     <div class="hero-label" id="heroLabel">DELICIOSOS E SUCULENTOS</div>
     <h1 class="hero-h1">Burgers assados na brasa</h1>
@@ -575,8 +570,7 @@ function initHeroMotion(){
   const wrap=el=>{el.innerHTML=el.textContent.split(" ").map(w=>`<span class="w">${w}</span>`).join(" ")};wrap(lab);wrap(h1);
   if(RM)return;
   gsap.from("#heroLabel .w,.hero-h1 .w",{scale:0,opacity:0,yPercent:gsap.utils.wrap([-150,75,-75,150]),duration:1.2,delay:.25,stagger:{each:.05,from:"random"},ease:"Out"});
-  gsap.from([".nav .logo",".nav-r > *",".hero-btns .btn",".info div"],{yPercent:60,opacity:0,duration:1.2,delay:.3,stagger:.1,ease:"Out"});
-  gsap.from(".hero-logo",{scale:.6,opacity:0,rotate:-6,duration:1.4,delay:.4,ease:"Out"});
+  gsap.from([".nav .logo",".nav-l > *",".nav-r > *",".hero-btns .btn",".info div"],{yPercent:60,opacity:0,duration:1.2,delay:.3,stagger:.1,ease:"Out"});
   const d=innerWidth>=BP;
   gsap.to("#hero",{scale:d?.3:.55,borderRadius:d?40:24,ease:"none",scrollTrigger:{trigger:"#heroArea",start:d?"30% top":"20% top",end:"bottom bottom",scrub:1}});
   gsap.to("#heroContent",{opacity:0,yPercent:-8,ease:"none",scrollTrigger:{trigger:"#heroArea",start:"20% top",end:"45% top",scrub:true}});
