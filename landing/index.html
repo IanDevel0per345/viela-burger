@@ -39,7 +39,8 @@ canvas{display:block}
 /* NAV */
 .nav{position:fixed;z-index:60;top:0;left:0;right:0;height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--pad);transition:background .4s}
 .nav.solid{background:rgba(18,12,7,.92)}
-.logo{font-family:var(--wide);font-weight:700;font-size:clamp(15px,1.9vw,26px);letter-spacing:.01em;white-space:nowrap}
+.logo{display:flex;align-items:center}
+.logo img{height:clamp(46px,5vw,60px);width:auto;display:block;margin:-4px 0}
 .nav-r{display:flex;align-items:center;gap:clamp(14px,2vw,28px)}
 .nav-r a.lk{font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .nav .btn{min-height:40px;padding:0 20px}
@@ -62,7 +63,11 @@ canvas{display:block}
 .menu-foot{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.06em;text-transform:uppercase;line-height:1.7}
 
 /* HERO */
-.hero{position:relative;min-height:100vh;min-height:100svh;background:var(--dark);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.hero-area{position:relative;height:250vh;background:#b8470d}
+.hero{position:sticky;top:0;height:100vh;height:100svh;background:var(--dark);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;will-change:transform}
+.hero-logo{position:absolute;z-index:1;right:clamp(24px,9vw,160px);top:calc(var(--nav) + 12px);height:min(64vh,600px);width:auto}
+.hero-h1{font-family:var(--serif);font-weight:600;text-transform:uppercase;font-size:clamp(48px,8vw,128px);line-height:.84;letter-spacing:-.012em;max-width:6.4em}
+.hero-h1 .w{display:inline-block}
 .hero-art{position:absolute;inset:0;width:100%;height:100%}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(18,12,7,.85) 0%,rgba(18,12,7,.45) 35%,transparent 60%);pointer-events:none;z-index:1}
 .hero-content{position:relative;z-index:2;width:100%;max-width:1320px;margin:0 auto;padding:calc(var(--nav) + 24px) var(--pad) clamp(24px,5vh,56px)}
@@ -70,7 +75,7 @@ canvas{display:block}
 .hero-label .w{display:inline-block}
 .wordmark-w{width:100%;max-width:1200px;aspect-ratio:5.4/1;filter:drop-shadow(0 3px 14px rgba(10,6,3,.55))}
 .wordmark{width:100%;height:100%}
-.hero-row{display:grid;grid-template-columns:auto 1fr;gap:28px clamp(32px,5vw,72px);align-items:center;margin-top:clamp(20px,4vh,40px)}
+.hero-row{display:grid;grid-template-columns:auto 1fr;gap:28px clamp(32px,5vw,72px);align-items:center;margin-top:clamp(24px,4vh,44px)}
 .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
 .info{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
 .info div{position:relative;padding:0 10px;text-transform:uppercase}
@@ -82,14 +87,14 @@ canvas{display:block}
 .prologue{position:relative;z-index:3;background:var(--dark);padding:clamp(90px,12vw,170px) var(--pad) 0;overflow:hidden}
 .prologue .tag{margin-bottom:clamp(24px,3vw,40px)}
 .quote{font-family:var(--serif);font-weight:600;text-transform:uppercase;font-size:clamp(30px,4.9vw,74px);line-height:1.03;letter-spacing:-.005em;color:var(--cream);max-width:1100px}
-.pro-art{display:block;width:100%;height:clamp(240px,38vw,560px);margin-top:clamp(36px,5vw,80px)}
+.pro-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,28px);height:clamp(220px,32vw,460px);margin-top:clamp(36px,5vw,80px);max-width:1320px;margin-left:auto;margin-right:auto}
+.pro-photo{background:url(assets/img/rings.jpg) center/cover;border-radius:6px}
+.pro-art{display:block;width:100%;height:100%;border-radius:6px;background:#0b0704}
 .band-strip{position:relative;height:26vh;background:var(--dark);z-index:3;margin-top:-1px}
 .band-strip canvas{width:100%;height:100%}
 
 /* DESTAQUES */
 .why{position:relative;z-index:3;background:var(--stage);color:var(--ink);padding:clamp(70px,10vw,150px) var(--pad);overflow:hidden}
-.why-art{position:absolute;right:clamp(8px,4vw,64px);top:clamp(20px,4vw,60px);width:clamp(120px,17vw,260px);aspect-ratio:275/400;pointer-events:none}
-.why-art canvas{width:100%;height:100%}
 .why .tag{color:var(--brown)}
 .why h2{font-family:var(--serif);font-weight:600;text-transform:uppercase;font-size:clamp(46px,8vw,128px);line-height:.86;letter-spacing:-.012em;margin:clamp(16px,2vw,26px) 0 clamp(36px,5vw,72px);max-width:11em}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,28px)}
@@ -150,18 +155,22 @@ canvas{display:block}
   .cards{grid-template-columns:1fr;gap:18px}
   .card{aspect-ratio:3/2}
   .c2{width:78%;margin-left:auto}
-  .why-art{opacity:.9}
+  .hero-logo{right:0;left:0;margin:0 auto;height:min(36svh,320px)}
+  .hero-h1{font-size:clamp(44px,13vw,80px)}
+  .pro-grid{grid-template-columns:1fr;height:auto}
+  .pro-photo{aspect-ratio:3/2}
+  .pro-art{aspect-ratio:3/2;height:auto}
   .items{grid-template-columns:1fr}
   .contato-in{grid-template-columns:1fr}
 }
-@media (max-width:420px){.logo{font-size:14px}.nav .btn{padding:0 12px}}
+@media (max-width:420px){.nav .btn{padding:0 12px}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body id="top">
 
 <header class="nav" id="nav">
-  <a class="logo" href="#top">VIELA BURGER</a>
+  <a class="logo" href="#top" aria-label="Viela Burger — início"><img src="assets/img/logo-script.png" alt="Viela Burger" width="167" height="112"></a>
   <div class="nav-r">
     <a class="lk" href="#cardapio">Cardápio</a>
     <a class="btn mag" data-wa href="#contato">Peça agora</a>
@@ -171,7 +180,7 @@ canvas{display:block}
 
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
   <div class="menu-top">
-    <span class="logo">VIELA BURGER</span>
+    <span class="logo"><img src="assets/img/logo-script.png" alt="Viela Burger" width="167" height="112"></span>
     <button class="menu-close" id="menuClose" aria-label="Fechar menu"><span>FECHAR</span><i></i></button>
   </div>
   <ul>
@@ -189,11 +198,13 @@ canvas{display:block}
 </div>
 
 <main>
+<div class="hero-area" id="heroArea">
 <section class="hero" id="hero">
   <canvas class="hero-art" id="heroArt" aria-hidden="true"></canvas>
+  <img class="hero-logo" src="assets/img/logo-stack.png" alt="Viela Burger" width="534" height="780">
   <div class="hero-content" id="heroContent">
-    <div class="hero-label" id="heroLabel">BURGERS ASSADOS NA BRASA</div>
-    <div class="wordmark-w"><canvas class="wordmark" id="wordmark" role="img" aria-label="Viela Burger"></canvas></div>
+    <div class="hero-label" id="heroLabel">DELICIOSOS E SUCULENTOS</div>
+    <h1 class="hero-h1">Burgers assados na brasa</h1>
     <div class="hero-row">
       <div class="hero-btns">
         <a class="btn" href="#cardapio">Ver cardápio</a>
@@ -207,18 +218,18 @@ canvas{display:block}
     </div>
   </div>
 </section>
+</div>
 
 <section class="prologue" id="prologue">
   <div class="wrap">
     <div class="tag" id="proTag">PRÓLOGO</div>
     <p class="quote" id="quote">Onde a brasa encontra o pão e cada mordida é feita no seu ponto, o Viela Burger abre as portas para um sabor suculento que você não esquece</p>
   </div>
-  <canvas class="pro-art" id="proC" aria-hidden="true"></canvas>
+  <div class="pro-grid"><div class="pro-photo" role="img" aria-label="Porção de anéis de cebola empanada"></div><canvas class="pro-art" id="proC" aria-hidden="true"></canvas></div>
 </section>
 <div class="band-strip" id="band"><canvas id="bandC" aria-hidden="true"></canvas></div>
 
 <section class="why" id="why">
-  <div class="why-art"><canvas id="whyC" aria-hidden="true"></canvas></div>
   <div class="wrap">
     <div class="tag" id="whyTag">DESTAQUES</div>
     <h2>Sabor na brasa que conquista</h2>
@@ -556,41 +567,31 @@ function initMagnetic(){
 }
 
 function initHero(){
-  const isD=innerWidth>=BP,art=$("#heroArt"),fire=makeFire(200,220);
-  const layers=[
-    L("canvas",fire.el,{x:0,y:isD?60:66,w:100,h:isD?40:34},{bp:200,wp:25,gx:isD?160:90,gy:isD?80:50,fill:"#ff6a13",fillOp:.55},{live:fire.live,cut:.01}),
-    L("image","assets/img/flame.jpg",isD?{x:64,y:12,w:26,hvw:37.8}:{x:30,y:11,w:40,hvw:58},{gamma:.8,bp:170,wp:20,gx:isD?90:70,gy:isD?125:100,fill:"#f0e2d4"},{cut:.04})
-  ];
-  slatCanvas(art,layers,{bg:"#120c07",fill:"#ff6a13",dpr:1.25});
-  const cols=isD?240:150,tex=makeWordmark("VIELA BURGER",cols);
-  const wl=L("canvas",tex,{},{gx:cols,gy:60,bp:256,wp:255,bgOp:0,fill:"#f0e2d4"},{cut:.035});
-  slatCanvas($("#wordmark"),[wl],{bg:"#000",fill:"#f0e2d4"});
-  if(RM)wl.cfg.wp=0;else gsap.to(wl.cfg,{wp:0,duration:1.6,delay:.35,ease:"Out"});
+  const isD=innerWidth>=BP,fire=makeFire(200,220);
+  slatCanvas($("#heroArt"),[L("canvas",fire.el,{x:0,y:isD?62:68,w:100,h:isD?38:32},{bp:200,wp:25,gx:isD?160:90,gy:isD?80:50,fill:"#ff6a13",fillOp:.55},{live:fire.live,cut:.01})],{bg:"#120c07",fill:"#ff6a13",dpr:1.25});
 }
 function initHeroMotion(){
-  const lab=$("#heroLabel");
-  lab.innerHTML=lab.textContent.split(" ").map(w=>`<span class="w">${w}</span>`).join(" ");
+  const lab=$("#heroLabel"),h1=$(".hero-h1");
+  const wrap=el=>{el.innerHTML=el.textContent.split(" ").map(w=>`<span class="w">${w}</span>`).join(" ")};wrap(lab);wrap(h1);
   if(RM)return;
-  gsap.from("#heroLabel .w",{scale:0,opacity:0,yPercent:gsap.utils.wrap([-150,75,-75,150]),duration:1.2,delay:.25,stagger:{each:.025,from:"random"},ease:"Out"});
-  gsap.from(["#nav .logo","#nav .nav-r > *",".hero-btns .btn",".info div"],{yPercent:60,opacity:0,duration:1.2,delay:.3,stagger:.1,ease:"Out"});
-  gsap.to("#heroContent",{yPercent:-10,opacity:0,ease:"none",scrollTrigger:{trigger:"#hero",start:"40% top",end:"bottom top",scrub:.25}});
-  gsap.to("#heroArt",{yPercent:12,ease:"none",scrollTrigger:{trigger:"#hero",start:"top top",end:"bottom top",scrub:true}});
+  gsap.from("#heroLabel .w,.hero-h1 .w",{scale:0,opacity:0,yPercent:gsap.utils.wrap([-150,75,-75,150]),duration:1.2,delay:.25,stagger:{each:.05,from:"random"},ease:"Out"});
+  gsap.from([".nav .logo",".nav-r > *",".hero-btns .btn",".info div"],{yPercent:60,opacity:0,duration:1.2,delay:.3,stagger:.1,ease:"Out"});
+  gsap.from(".hero-logo",{scale:.6,opacity:0,rotate:-6,duration:1.4,delay:.4,ease:"Out"});
+  const d=innerWidth>=BP;
+  gsap.to("#hero",{scale:d?.3:.55,borderRadius:d?40:24,ease:"none",scrollTrigger:{trigger:"#heroArea",start:d?"30% top":"20% top",end:"bottom bottom",scrub:1}});
+  gsap.to("#heroContent",{opacity:0,yPercent:-8,ease:"none",scrollTrigger:{trigger:"#heroArea",start:"20% top",end:"45% top",scrub:true}});
 }
 function initScenes(){
   const isD=innerWidth>=BP,g1=makeFire(200,220),g2=makeSparks();
-  const rings=L("image","assets/img/rings.jpg",isD?{x:5,y:12,w:38,hvw:26.4}:{x:2,y:24,w:56,hvw:39},{bp:200,wp:25,gx:140,gy:100},{cut:.05});
-  const fire=L("canvas",g1.el,isD?{x:50,y:0,w:46,h:100}:{x:52,y:4,w:46,h:92},{bp:200,wp:25,gx:130,gy:100},{live:g1.live,cut:.01});
-  const eg=L("canvas",g2.el,isD?{x:-20,y:30,w:20,hvw:20}:{x:-50,y:40,w:50,hvw:50},{bp:255,wp:0,gx:140,gy:140},{live:g2.live,cut:.01});
-  slatCanvas($("#proC"),[rings,fire,eg],{bg:"#120c07",fill:"#f0e2d4",dpr:1.25,onVis:v=>ft&&ft.paused(!v)});
-  const ft=flight(eg,isD?-20:-50,100,isD?7:5);
+  const fire=L("canvas",g1.el,{x:0,y:0,w:100,h:100},{bp:200,wp:25,gx:150,gy:100,fill:"#ff6a13"},{live:g1.live,cut:.01});
+  const eg=L("canvas",g2.el,{x:-30,y:isD?10:20,w:30,hvw:30},{bp:255,wp:0,gx:100,gy:100,fill:"#f0e2d4"},{live:g2.live,cut:.01});
+  slatCanvas($("#proC"),[fire,eg],{bg:"#0b0704",fill:"#ff6a13",dpr:1.25,onVis:v=>ft&&ft.paused(!v)});
+  const ft=flight(eg,-30,100,6);
   const band=L("canvas",makeBand(),{},{bp:200,wp:25,gx:150,gy:40,fill:"#edd9cf"},{cut:0});
   slatCanvas($("#bandC"),[band],{bg:"#120c07",fill:"#edd9cf",dpr:1});
 }
 function initWhy(){
-  const fl=L("image","assets/img/flame.jpg",{x:0,y:0,w:100,h:100},{gamma:.6,bp:256,wp:255,gx:110,gy:150},{cut:.04});
-  slatCanvas($("#whyC"),[fl],{bg:"#edd9cf",fill:"#29190c",dpr:1.25});
-  if(RM){Object.assign(fl.cfg,{bp:30,wp:235});return}
-  gsap.to(fl.cfg,{bp:30,wp:235,ease:"none",scrollTrigger:{trigger:"#why",start:"top 80%",end:"top 20%",scrub:true}});
+  if(RM)return;
   gsap.from("#cards .card",{y:90,opacity:0,rotate:i=>[-4,3,-3][i],duration:1.2,stagger:.15,ease:"Out",scrollTrigger:{trigger:"#cards",start:"top 85%",once:true}});
 }
 function initText(){
